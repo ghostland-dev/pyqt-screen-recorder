@@ -1,8 +1,8 @@
-# 🎥 PyQt Screen Recorder
+# PyQt Screen Recorder
 
 A cross-platform **desktop screen recorder** written in Python. It shows a live preview, lets you pick the screen and the microphone, and records the video with **OpenCV** and the audio with **sounddevice**.
 
-[![Try it in your browser](https://img.shields.io/badge/▶%20Try%20it-GitHub%20Pages-2ea44f)](https://ghostland-dev.github.io/pyqt-screen-recorder/)
+[![Try it in your browser](https://img.shields.io/badge/Live%20demo-GitHub%20Pages-2ea44f?logo=githubpages&logoColor=white)](https://ghostland-dev.github.io/pyqt-screen-recorder/)
 [![Download](https://img.shields.io/github/v/release/ghostland-dev/pyqt-screen-recorder?label=Download&logo=github)](https://github.com/ghostland-dev/pyqt-screen-recorder/releases/latest)
 [![Showcase](https://img.shields.io/badge/All%20projects-GitHub%20Pages-blue)](https://ghostland-dev.github.io/opencv-projects/)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB)
@@ -10,6 +10,7 @@ A cross-platform **desktop screen recorder** written in Python. It shows a live 
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 ![Screen Recorder window](docs/screenshot.png)
+[![Author](https://img.shields.io/badge/Author-Ismail%20Mouyahada-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ismail-mouyahada)
 
 ---
 
@@ -92,4 +93,10 @@ Python · PyQt6 · OpenCV · mss · sounddevice · NumPy · MoviePy · PyInstall
 
 ---
 
-Made by **Ismail Mouyahada** · [GitHub](https://github.com/ghostland-dev)
+## Author
+
+**Ismail Mouyahada**, software engineer and DevOps engineer: CI/CD, Kubernetes, cloud platforms and open-source security tools. Open to DevOps, platform engineering and software roles.
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-ismail--mouyahada-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ismail-mouyahada)
+[![GitHub](https://img.shields.io/badge/GitHub-ghostland--dev-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ghostland-dev)
+[![Website](https://img.shields.io/badge/Website-ismail--mouyahada.com-111111?style=for-the-badge&logo=googlechrome&logoColor=white)](https://www.ismail-mouyahada.com)
