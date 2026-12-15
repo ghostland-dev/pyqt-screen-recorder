@@ -2,15 +2,20 @@
 
 A cross-platform **desktop screen recorder** written in Python. It shows a live preview, lets you pick the screen and the microphone, and records the video with **OpenCV** and the audio with **sounddevice**.
 
+[![Try it in your browser](https://img.shields.io/badge/▶%20Try%20it-GitHub%20Pages-2ea44f)](https://ghostland-dev.github.io/pyqt-screen-recorder/)
 [![Download](https://img.shields.io/github/v/release/ghostland-dev/pyqt-screen-recorder?label=Download&logo=github)](https://github.com/ghostland-dev/pyqt-screen-recorder/releases/latest)
 [![Showcase](https://img.shields.io/badge/All%20projects-GitHub%20Pages-blue)](https://ghostland-dev.github.io/opencv-projects/)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB)
 ![Platforms](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
+![Screen Recorder window](docs/screenshot.png)
+
 ---
 
 ## Try it
+
+**Download page:** [ghostland-dev.github.io/pyqt-screen-recorder](https://ghostland-dev.github.io/pyqt-screen-recorder/) picks the right build for your OS.
 
 **Download a build** (no Python needed): get the archive for your OS from the [latest release](https://github.com/ghostland-dev/pyqt-screen-recorder/releases/latest), unzip it and run `ScreenRecorder`.
 

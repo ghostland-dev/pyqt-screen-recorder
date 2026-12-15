@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PyQt Screen Recorder</title>
+<meta name="description" content="A small desktop screen and microphone recorder built with PyQt6, mss and OpenCV. Free downloads for Windows, macOS and Linux.">
+<style>
+  :root { --bg:#f6f7f9; --panel:#fff; --text:#1c2127; --muted:#5f6b7a; --line:#dde1e6; --accent:#e11d48; --accent-text:#fff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f1216; --panel:#171b21; --text:#e8ecf1; --muted:#98a2b0; --line:#2a313a; --accent:#fb7185; --accent-text:#1a0a0f; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+  main { max-width:1000px; margin:0 auto; padding:40px 16px 56px; }
+  h1 { margin:0 0 6px; font-size:2rem; }
+  h2 { font-size:1.2rem; margin:36px 0 12px; }
+  .lead { color:var(--muted); margin:0 0 24px; max-width:680px; }
+  .cta { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:8px; }
+  .btn { display:inline-flex; align-items:center; gap:8px; padding:12px 20px; border-radius:8px; text-decoration:none; font-weight:600; border:1px solid var(--line); color:var(--text); background:var(--panel); }
+  .btn.primary { background:var(--accent); color:var(--accent-text); border-color:var(--accent); }
+  .small { color:var(--muted); font-size:.85rem; }
+  img.shot { width:100%; height:auto; border-radius:10px; border:1px solid var(--line); display:block; margin-top:24px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:12px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px; }
+  .card h3 { margin:0 0 6px; font-size:1rem; }
+  .card p { margin:0; color:var(--muted); font-size:.9rem; }
+  pre { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:14px; overflow-x:auto; font-size:.85rem; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  a { color:var(--accent); }
+  table { width:100%; border-collapse:collapse; font-size:.9rem; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  .scroll { overflow-x:auto; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🎥 PyQt Screen Recorder</h1>
+  <p class="lead">A small desktop app that records your screen to MP4 and your microphone to WAV, with a live preview. Built with PyQt6, mss and OpenCV. Free and open source (MIT).</p>
+
+  <div class="cta">
+    <a class="btn primary" id="main-dl" href="https://github.com/ghostland-dev/pyqt-screen-recorder/releases/latest">⬇ Download</a>
+    <a class="btn" href="https://github.com/ghostland-dev/pyqt-screen-recorder">Source code on GitHub</a>
+  </div>
+  <p class="small" id="dl-note">No Python needed. Unzip and run <code>ScreenRecorder</code>.</p>
+
+  <img class="shot" src="screenshot.png" width="1280" height="800" alt="The recorder window: a live preview on the left, and screen, audio device, FPS and record controls on the right">
+
+  <h2>All downloads</h2>
+  <div class="scroll">
+  <table>
+    <tr><th>OS</th><th>File</th><th>First launch</th></tr>
+    <tr><td>Windows</td><td><a href="https://github.com/ghostland-dev/pyqt-screen-recorder/releases/latest/download/ScreenRecorder-windows.zip">ScreenRecorder-windows.zip</a></td><td>SmartScreen may warn because the app is not signed: <i>More info → Run anyway</i>.</td></tr>
+    <tr><td>macOS</td><td><a href="https://github.com/ghostland-dev/pyqt-screen-recorder/releases/latest/download/ScreenRecorder-macos.zip">ScreenRecorder-macos.zip</a></td><td>Right-click → <i>Open</i> the first time. Allow <i>Screen Recording</i> and <i>Microphone</i> in <i>System Settings → Privacy &amp; Security</i>.</td></tr>
+    <tr><td>Linux</td><td><a href="https://github.com/ghostland-dev/pyqt-screen-recorder/releases/latest/download/ScreenRecorder-linux.tar.gz">ScreenRecorder-linux.tar.gz</a></td><td>Needs an X11 session. On Wayland, native windows can come out black: log in with <i>Ubuntu on Xorg</i>.</td></tr>
+  </table>
+  </div>
+
+  <h2>What it does</h2>
+  <div class="grid">
+    <div class="card"><h3>Pick a screen</h3><p>Choose any connected monitor. Multi-monitor offsets are handled.</p></div>
+    <div class="card"><h3>Live preview</h3><p>See exactly what is being captured while you record.</p></div>
+    <div class="card"><h3>Microphone</h3><p>Pick an input device and record it to a WAV file next to the video.</p></div>
+    <div class="card"><h3>Steady frame rate</h3><p>Set the FPS (15 by default). Frames are paced so the video plays at real speed.</p></div>
+  </div>
+  <p class="small">Recordings are saved to <code>Videos/ScreenRecorder</code> in your home folder.</p>
+
+  <h2>Run from source</h2>
+<pre><code>git clone https://github.com/ghostland-dev/pyqt-screen-recorder.git
+cd pyqt-screen-recorder
+python -m venv venv &amp;&amp; source venv/bin/activate   # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+python main.py</code></pre>
+  <p class="small">On Linux you may also need <code>sudo apt install libportaudio2 libxcb-cursor0</code>.</p>
+</main>
+<script>
+// Point the main button at the build for the visitor's OS.
+const ua = navigator.userAgent, base = 'https://github.com/ghostland-dev/pyqt-screen-recorder/releases/latest/download/';
+const os = /Windows/.test(ua) ? ['Windows', 'ScreenRecorder-windows.zip']
+  : /Mac OS X|Macintosh/.test(ua) && !/iPhone|iPad/.test(ua) ? ['macOS', 'ScreenRecorder-macos.zip']
+  : /Linux|X11/.test(ua) && !/Android/.test(ua) ? ['Linux', 'ScreenRecorder-linux.tar.gz'] : null;
+if (os) {
+  const a = document.getElementById('main-dl');
+  a.href = base + os[1]; a.textContent = `⬇ Download for ${os[0]}`;
+} else {
+  document.getElementById('dl-note').textContent = 'This is a desktop app for Windows, macOS and Linux. Open this page on a computer to download it.';
+}
+</script>
+</body>
+</html>
