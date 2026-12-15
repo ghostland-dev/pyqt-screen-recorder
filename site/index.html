@@ -4,87 +4,225 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PyQt Screen Recorder</title>
-<meta name="description" content="A small desktop screen and microphone recorder built with PyQt6, mss and OpenCV. Free downloads for Windows, macOS and Linux.">
+<meta name="description" content="A desktop screen and microphone recorder built with PyQt6, mss and OpenCV. Try it in your browser, then download it for Windows, macOS or Linux.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#f6f7f9; --panel:#fff; --text:#1c2127; --muted:#5f6b7a; --line:#dde1e6; --accent:#e11d48; --accent-text:#fff; }
+  :root {
+    --bg:#f7f7f9; --panel:#ffffff; --panel-2:#f1f2f5; --text:#17181c; --muted:#5f6370; --line:#e3e5ea;
+    --accent:#e11d48; --accent-2:#f97316; --ok:#16a34a; --shadow:0 1px 2px rgba(16,24,40,.05),0 12px 32px rgba(16,24,40,.08);
+    --ar-bg:var(--bg); --ar-panel:var(--panel); --ar-text:var(--text); --ar-muted:var(--muted); --ar-line:var(--line); --ar-hover:var(--panel-2); --ar-accent:var(--accent);
+  }
   @media (prefers-color-scheme: dark) {
-    :root { --bg:#0f1216; --panel:#171b21; --text:#e8ecf1; --muted:#98a2b0; --line:#2a313a; --accent:#fb7185; --accent-text:#1a0a0f; }
+    :root { --bg:#0e0f12; --panel:#16181d; --panel-2:#1e2128; --text:#eceef2; --muted:#9aa0ad; --line:#2a2e37; --accent:#fb7185; --accent-2:#fb923c; --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.35); }
   }
   * { box-sizing:border-box; }
-  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
-  main { max-width:1000px; margin:0 auto; padding:40px 16px 56px; }
-  h1 { margin:0 0 6px; font-size:2rem; }
-  h2 { font-size:1.2rem; margin:36px 0 12px; }
-  .lead { color:var(--muted); margin:0 0 24px; max-width:680px; }
-  .cta { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:8px; }
-  .btn { display:inline-flex; align-items:center; gap:8px; padding:12px 20px; border-radius:8px; text-decoration:none; font-weight:600; border:1px solid var(--line); color:var(--text); background:var(--panel); }
-  .btn.primary { background:var(--accent); color:var(--accent-text); border-color:var(--accent); }
-  .small { color:var(--muted); font-size:.85rem; }
-  img.shot { width:100%; height:auto; border-radius:10px; border:1px solid var(--line); display:block; margin-top:24px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:12px; }
-  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px; }
-  .card h3 { margin:0 0 6px; font-size:1rem; }
-  .card p { margin:0; color:var(--muted); font-size:.9rem; }
-  pre { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:14px; overflow-x:auto; font-size:.85rem; }
-  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  body { margin:0; font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+  main { max-width:1100px; margin:0 auto; padding:32px 16px 64px; }
   a { color:var(--accent); }
-  table { width:100%; border-collapse:collapse; font-size:.9rem; }
-  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
-  .scroll { overflow-x:auto; }
+  button, select { font:inherit; color:inherit; }
+  .hero { display:grid; grid-template-columns:1.1fr .9fr; gap:28px; align-items:center; }
+  @media (max-width:860px) { .hero { grid-template-columns:1fr; } }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+  .chip { display:inline-flex; gap:6px; align-items:center; padding:4px 10px; border-radius:999px; background:var(--panel); border:1px solid var(--line); font-size:12.5px; color:var(--muted); }
+  h1 { margin:0 0 10px; font-size:clamp(30px,4.6vw,50px); line-height:1.05; letter-spacing:-.025em; font-weight:800; }
+  h1 em { font-style:normal; background:linear-gradient(90deg,var(--accent),var(--accent-2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .lead { margin:0 0 20px; color:var(--muted); font-size:17px; }
+  .cta { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 18px; border-radius:12px; text-decoration:none; font-weight:700; border:1px solid var(--line); color:var(--text); background:var(--panel); cursor:pointer; font-size:15px; transition:.15s; }
+  .btn:hover { border-color:var(--accent); }
+  .btn.primary { background:linear-gradient(90deg,var(--accent),var(--accent-2)); border:0; color:#fff; box-shadow:0 8px 24px color-mix(in srgb,var(--accent) 35%,transparent); }
+  .btn.rec { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .btn:disabled { opacity:.5; cursor:not-allowed; }
+  .btn:focus-visible { outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent); outline-offset:2px; }
+  .small { color:var(--muted); font-size:13px; }
+  .shot { width:100%; height:auto; border-radius:14px; border:1px solid var(--line); box-shadow:var(--shadow); display:block; }
+  h2 { font-size:22px; margin:44px 0 6px; letter-spacing:-.01em; }
+  h2 + p { margin:0 0 16px; color:var(--muted); }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); }
+
+  .studio { display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:0; overflow:hidden; }
+  @media (max-width:860px) { .studio { grid-template-columns:1fr; } }
+  .screen { position:relative; background:#0b0c0f; aspect-ratio:16/9; display:grid; place-items:center; color:#9aa0ad; }
+  .screen video { width:100%; height:100%; object-fit:contain; display:block; }
+  .screen .ph { text-align:center; padding:20px; }
+  .screen .ph .big { font-size:46px; }
+  .count { position:absolute; inset:0; display:none; place-items:center; font-size:120px; font-weight:800; color:#fff; background:rgba(0,0,0,.45); }
+  .count.on { display:grid; animation:zoom 1s ease infinite; }
+  @keyframes zoom { from { transform:scale(1.25); opacity:.2; } 30% { opacity:1; } }
+  .live { position:absolute; top:12px; left:12px; display:none; align-items:center; gap:8px; padding:5px 10px; border-radius:8px; background:rgba(0,0,0,.65); color:#fff; font-weight:700; font-size:13px; font-variant-numeric:tabular-nums; }
+  .live.on { display:inline-flex; }
+  .live i { width:10px; height:10px; border-radius:50%; background:#ef4444; animation:blink 1s infinite; }
+  @keyframes blink { 50% { opacity:.3; } }
+  .ctrl { padding:18px; display:grid; gap:14px; align-content:start; border-left:1px solid var(--line); }
+  @media (max-width:860px) { .ctrl { border-left:0; border-top:1px solid var(--line); } }
+  .ctrl label { display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:14px; }
+  .ctrl select { border:1px solid var(--line); background:var(--panel-2); border-radius:8px; padding:6px 8px; }
+  .meter { height:8px; border-radius:99px; background:var(--panel-2); overflow:hidden; }
+  .meter i { display:block; height:100%; width:0; background:linear-gradient(90deg,var(--ok),#facc15,var(--accent)); transition:width .08s; }
+  .result { display:none; gap:8px; }
+  .result.on { display:grid; }
+  .unsupported { padding:16px 18px; font-size:14px; color:var(--muted); }
+
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:12px; }
+  .feat { padding:16px; }
+  .feat .e { font-size:24px; }
+  .feat h3 { margin:6px 0 4px; font-size:15px; }
+  .feat p { margin:0; color:var(--muted); font-size:14px; }
+  .dls { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:12px; }
+  .dl { padding:16px; display:grid; gap:8px; }
+  .dl.mine { border-color:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent),var(--shadow); }
+  .dl h3 { margin:0; font-size:16px; display:flex; justify-content:space-between; align-items:center; }
+  .dl p { margin:0; font-size:13.5px; color:var(--muted); }
+  .tag { font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px; background:var(--accent); color:#fff; }
+  pre { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px; overflow-x:auto; font-size:13.5px; margin:0; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  footer { margin-top:36px; color:var(--muted); font-size:13px; }
+  @media (prefers-reduced-motion: reduce) { .count.on, .live i { animation:none; } .btn { transition:none; } }
 </style>
 </head>
 <body>
 <main>
-  <h1>🎥 PyQt Screen Recorder</h1>
-  <p class="lead">A small desktop app that records your screen to MP4 and your microphone to WAV, with a live preview. Built with PyQt6, mss and OpenCV. Free and open source (MIT).</p>
+  <section class="hero">
+    <div>
+      <div class="chips"><span class="chip">🖥️ Windows · macOS · Linux</span><span class="chip">🆓 Free &amp; open source (MIT)</span></div>
+      <h1>Record your screen <em>in one click.</em></h1>
+      <p class="lead">A small desktop app that records any screen to MP4 and your microphone to WAV, with a live preview. Built with PyQt6, mss and OpenCV. Try it right here in your browser, then grab the desktop version.</p>
+      <div class="cta">
+        <a class="btn primary" id="main-dl" href="https://github.com/ghostland-dev/pyqt-screen-recorder/releases/latest">⬇ Download</a>
+        <a class="btn" href="#studio">🔴 Try it in the browser</a>
+      </div>
+      <p class="small" id="dl-note" style="margin-top:10px">No Python needed. Unzip and run <code>ScreenRecorder</code>.</p>
+    </div>
+    <img class="shot" src="screenshot.png" width="1280" height="800" alt="The desktop app: a live preview on the left; screen, microphone, FPS and record controls on the right">
+  </section>
 
-  <div class="cta">
-    <a class="btn primary" id="main-dl" href="https://github.com/ghostland-dev/pyqt-screen-recorder/releases/latest">⬇ Download</a>
-    <a class="btn" href="https://github.com/ghostland-dev/pyqt-screen-recorder">Source code on GitHub</a>
+  <h2 id="studio">🔴 Try it in your browser</h2>
+  <p>Same idea as the desktop app, using your browser's screen capture. Nothing leaves your computer.</p>
+  <div class="card studio" id="studioCard">
+    <div class="screen">
+      <div class="ph" id="ph"><div class="big">🎬</div><p>Press <b>Start recording</b>, pick a screen, window or tab,<br>and a 3-2-1 countdown starts.</p></div>
+      <video id="vid" playsinline muted hidden></video>
+      <div class="count" id="count">3</div>
+      <span class="live" id="live"><i></i><span id="clock">00:00</span></span>
+    </div>
+    <div class="ctrl">
+      <label>🎙️ Microphone <input type="checkbox" id="mic" checked></label>
+      <div class="meter" title="Microphone level"><i id="lvl"></i></div>
+      <label>🎞️ Quality <select id="q"><option value="2500000">Standard</option><option value="6000000" selected>High</option><option value="12000000">Ultra</option></select></label>
+      <label>⏱️ Countdown <select id="cd"><option value="3" selected>3 s</option><option value="0">None</option></select></label>
+      <button class="btn rec" id="recBtn" type="button">● Start recording</button>
+      <div class="result" id="result">
+        <a class="btn" id="save" download="recording.webm">💾 Save the clip</a>
+        <span class="small" id="info"></span>
+      </div>
+    </div>
   </div>
-  <p class="small" id="dl-note">No Python needed. Unzip and run <code>ScreenRecorder</code>.</p>
 
-  <img class="shot" src="screenshot.png" width="1280" height="800" alt="The recorder window: a live preview on the left, and screen, audio device, FPS and record controls on the right">
-
-  <h2>All downloads</h2>
-  <div class="scroll">
-  <table>
-    <tr><th>OS</th><th>File</th><th>First launch</th></tr>
-    <tr><td>Windows</td><td><a href="https://github.com/ghostland-dev/pyqt-screen-recorder/releases/latest/download/ScreenRecorder-windows.zip">ScreenRecorder-windows.zip</a></td><td>SmartScreen may warn because the app is not signed: <i>More info → Run anyway</i>.</td></tr>
-    <tr><td>macOS</td><td><a href="https://github.com/ghostland-dev/pyqt-screen-recorder/releases/latest/download/ScreenRecorder-macos.zip">ScreenRecorder-macos.zip</a></td><td>Right-click → <i>Open</i> the first time. Allow <i>Screen Recording</i> and <i>Microphone</i> in <i>System Settings → Privacy &amp; Security</i>.</td></tr>
-    <tr><td>Linux</td><td><a href="https://github.com/ghostland-dev/pyqt-screen-recorder/releases/latest/download/ScreenRecorder-linux.tar.gz">ScreenRecorder-linux.tar.gz</a></td><td>Needs an X11 session. On Wayland, native windows can come out black: log in with <i>Ubuntu on Xorg</i>.</td></tr>
-  </table>
-  </div>
-
-  <h2>What it does</h2>
+  <h2>What the desktop app does</h2>
+  <p>Everything the browser version does, plus native capture, MP4 output and steady frame pacing.</p>
   <div class="grid">
-    <div class="card"><h3>Pick a screen</h3><p>Choose any connected monitor. Multi-monitor offsets are handled.</p></div>
-    <div class="card"><h3>Live preview</h3><p>See exactly what is being captured while you record.</p></div>
-    <div class="card"><h3>Microphone</h3><p>Pick an input device and record it to a WAV file next to the video.</p></div>
-    <div class="card"><h3>Steady frame rate</h3><p>Set the FPS (15 by default). Frames are paced so the video plays at real speed.</p></div>
+    <div class="card feat"><span class="e">🖥️</span><h3>Pick a screen</h3><p>Any connected monitor, with multi-monitor offsets handled.</p></div>
+    <div class="card feat"><span class="e">👀</span><h3>Live preview</h3><p>See exactly what's being captured while you record.</p></div>
+    <div class="card feat"><span class="e">🎙️</span><h3>Microphone</h3><p>Choose an input device; audio is saved as WAV next to the video.</p></div>
+    <div class="card feat"><span class="e">⏱️</span><h3>Steady frame rate</h3><p>Set the FPS (15 by default); frames are paced so videos play at real speed.</p></div>
   </div>
-  <p class="small">Recordings are saved to <code>Videos/ScreenRecorder</code> in your home folder.</p>
+
+  <h2>Downloads</h2>
+  <p>Built by GitHub Actions from the source code. Saved to <code>Videos/ScreenRecorder</code> in your home folder.</p>
+  <div class="dls">
+    <div class="card dl" data-os="Windows"><h3>🪟 Windows</h3><p>SmartScreen may warn because the app isn't signed: <i>More info → Run anyway</i>.</p><a class="btn" href="https://github.com/ghostland-dev/pyqt-screen-recorder/releases/latest/download/ScreenRecorder-windows.zip">⬇ ScreenRecorder-windows.zip</a></div>
+    <div class="card dl" data-os="macOS"><h3>🍎 macOS</h3><p>Right-click → <i>Open</i> the first time. Allow <i>Screen Recording</i> and <i>Microphone</i> in <i>Privacy &amp; Security</i>.</p><a class="btn" href="https://github.com/ghostland-dev/pyqt-screen-recorder/releases/latest/download/ScreenRecorder-macos.zip">⬇ ScreenRecorder-macos.zip</a></div>
+    <div class="card dl" data-os="Linux"><h3>🐧 Linux</h3><p>Needs an X11 session. On Wayland, log in with <i>Ubuntu on Xorg</i> for full captures.</p><a class="btn" href="https://github.com/ghostland-dev/pyqt-screen-recorder/releases/latest/download/ScreenRecorder-linux.tar.gz">⬇ ScreenRecorder-linux.tar.gz</a></div>
+  </div>
 
   <h2>Run from source</h2>
+  <p>Python 3.10+.</p>
 <pre><code>git clone https://github.com/ghostland-dev/pyqt-screen-recorder.git
 cd pyqt-screen-recorder
 python -m venv venv &amp;&amp; source venv/bin/activate   # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 python main.py</code></pre>
-  <p class="small">On Linux you may also need <code>sudo apt install libportaudio2 libxcb-cursor0</code>.</p>
+  <p class="small" style="margin-top:8px">On Linux you may also need <code>sudo apt install libportaudio2 libxcb-cursor0</code>.</p>
+  <footer>Source code: <a href="https://github.com/ghostland-dev/pyqt-screen-recorder">github.com/ghostland-dev/pyqt-screen-recorder</a></footer>
 </main>
+<script src="kit/arcade.js"></script>
 <script>
-// Point the main button at the build for the visitor's OS.
-const ua = navigator.userAgent, base = 'https://github.com/ghostland-dev/pyqt-screen-recorder/releases/latest/download/';
-const os = /Windows/.test(ua) ? ['Windows', 'ScreenRecorder-windows.zip']
-  : /Mac OS X|Macintosh/.test(ua) && !/iPhone|iPad/.test(ua) ? ['macOS', 'ScreenRecorder-macos.zip']
-  : /Linux|X11/.test(ua) && !/Android/.test(ua) ? ['Linux', 'ScreenRecorder-linux.tar.gz'] : null;
-if (os) {
-  const a = document.getElementById('main-dl');
-  a.href = base + os[1]; a.textContent = `⬇ Download for ${os[0]}`;
-} else {
-  document.getElementById('dl-note').textContent = 'This is a desktop app for Windows, macOS and Linux. Open this page on a computer to download it.';
-}
+(() => {
+  const $ = id => document.getElementById(id);
+  Arcade.init({ project: "recorder", title: "🎥 Screen Recorder", accent: "#e11d48" });
+
+  // ---------- downloads for the visitor's OS ----------
+  const ua = navigator.userAgent, base = "https://github.com/ghostland-dev/pyqt-screen-recorder/releases/latest/download/";
+  const os = /Windows/.test(ua) ? ["Windows", "ScreenRecorder-windows.zip"]
+    : /Mac OS X|Macintosh/.test(ua) && !/iPhone|iPad/.test(ua) ? ["macOS", "ScreenRecorder-macos.zip"]
+    : /Linux|X11/.test(ua) && !/Android/.test(ua) ? ["Linux", "ScreenRecorder-linux.tar.gz"] : null;
+  if (os) {
+    $("main-dl").href = base + os[1]; $("main-dl").textContent = `⬇ Download for ${os[0]}`;
+    const card = document.querySelector(`.dl[data-os="${os[0]}"]`);
+    if (card) { card.classList.add("mine"); card.querySelector("h3").insertAdjacentHTML("beforeend", '<span class="tag">Your system</span>'); }
+  } else $("dl-note").textContent = "This is a desktop app. Open this page on a computer to download it.";
+  document.querySelectorAll('a[href*="/releases/"]').forEach(a => a.addEventListener("click", () => Arcade.badge("rec-desktop")));
+
+  // ---------- browser recorder ----------
+  const can = navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia && window.MediaRecorder;
+  if (!can) {
+    $("studioCard").outerHTML = `<div class="card unsupported">📱 Screen recording isn't available in this browser (most phones and tablets block it). Open this page in Chrome, Edge or Firefox on a computer, or download the desktop app.</div>`;
+    return;
+  }
+  let rec = null, chunks = [], streams = [], t0 = 0, timer = null, meterRAF = 0, audioCtx = null;
+  const fmt = s => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+
+  $("recBtn").onclick = () => rec ? stop() : start();
+
+  async function start() {
+    $("result").classList.remove("on");
+    let screen, mic = null;
+    try { screen = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 30 }, audio: true }); }
+    catch (e) { if (e.name !== "NotAllowedError") alert("Screen capture failed: " + e.message); return; }
+    streams = [screen];
+    if ($("mic").checked) {
+      try { mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); streams.push(mic); }
+      catch (e) { $("info").textContent = "Microphone not available, recording without it."; }
+    }
+    // Mix tab/system audio and the microphone into one track.
+    const tracks = [...screen.getVideoTracks()];
+    const audioIn = [screen, mic].filter(s => s && s.getAudioTracks().length);
+    if (audioIn.length) {
+      audioCtx = new AudioContext(); const dest = audioCtx.createMediaStreamDestination(), an = audioCtx.createAnalyser(); an.fftSize = 512;
+      for (const s of audioIn) { const src = audioCtx.createMediaStreamSource(s); src.connect(dest); if (s === mic) src.connect(an); }
+      tracks.push(...dest.stream.getAudioTracks());
+      if (mic) { const buf = new Uint8Array(an.fftSize); const loop = () => { an.getByteTimeDomainData(buf); let m = 0; for (const v of buf) m = Math.max(m, Math.abs(v - 128)); $("lvl").style.width = Math.min(100, m / 1.28 * 1.6) + "%"; meterRAF = requestAnimationFrame(loop); }; loop(); }
+    }
+    const v = $("vid"); v.srcObject = screen; v.hidden = false; $("ph").hidden = true; v.controls = false; v.muted = true; v.play();
+    screen.getVideoTracks()[0].addEventListener("ended", () => rec && stop());
+    // Countdown
+    const n = +$("cd").value;
+    for (let i = n; i > 0; i--) { $("count").textContent = i; $("count").classList.add("on"); await new Promise(r => setTimeout(r, 1000)); }
+    $("count").classList.remove("on");
+    const mime = ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm", "video/mp4"].find(m => MediaRecorder.isTypeSupported(m)) || "";
+    rec = new MediaRecorder(new MediaStream(tracks), { mimeType: mime, videoBitsPerSecond: +$("q").value });
+    chunks = []; rec.ondataavailable = e => e.data.size && chunks.push(e.data); rec.onstop = done;
+    rec.start(1000); t0 = performance.now();
+    $("live").classList.add("on"); $("recBtn").textContent = "■ Stop"; $("recBtn").classList.remove("rec");
+    timer = setInterval(() => $("clock").textContent = fmt((performance.now() - t0) / 1000), 250);
+  }
+  function stop() { if (rec && rec.state !== "inactive") rec.stop(); }
+  function done() {
+    const secs = (performance.now() - t0) / 1000;
+    clearInterval(timer); cancelAnimationFrame(meterRAF); $("lvl").style.width = "0";
+    streams.forEach(s => s.getTracks().forEach(t => t.stop())); if (audioCtx) audioCtx.close();
+    const type = rec.mimeType || "video/webm", blob = new Blob(chunks, { type }), url = URL.createObjectURL(blob);
+    rec = null;
+    const v = $("vid"); v.srcObject = null; v.src = url; v.muted = false; v.controls = true;
+    $("live").classList.remove("on"); $("recBtn").textContent = "● Record again"; $("recBtn").classList.add("rec");
+    const ext = type.includes("mp4") ? "mp4" : "webm";
+    $("save").href = url; $("save").download = `recording-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-")}.${ext}`;
+    $("info").textContent = `${fmt(secs)} · ${(blob.size / 1048576).toFixed(1)} MB · ${ext.toUpperCase()}`;
+    $("result").classList.add("on");
+    if (secs >= 2) { Arcade.badge("rec-first"); Arcade.xp(10, "Clip recorded"); }
+  }
+})();
 </script>
 </body>
 </html>

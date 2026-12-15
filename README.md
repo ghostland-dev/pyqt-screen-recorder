@@ -15,7 +15,7 @@ A cross-platform **desktop screen recorder** written in Python. It shows a live 
 
 ## Try it
 
-**Download page:** [ghostland-dev.github.io/pyqt-screen-recorder](https://ghostland-dev.github.io/pyqt-screen-recorder/) picks the right build for your OS.
+**Try it in your browser first:** [ghostland-dev.github.io/pyqt-screen-recorder](https://ghostland-dev.github.io/pyqt-screen-recorder/) has a browser version (screen + microphone, 3-2-1 countdown, live preview, save as WebM) built on `getDisplayMedia` and `MediaRecorder`. Nothing leaves your computer. The same page picks the right desktop build for your OS.
 
 **Download a build** (no Python needed): get the archive for your OS from the [latest release](https://github.com/ghostland-dev/pyqt-screen-recorder/releases/latest), unzip it and run `ScreenRecorder`.
 
